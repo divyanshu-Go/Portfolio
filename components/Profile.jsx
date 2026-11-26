@@ -1,7 +1,7 @@
 // components/Profile.jsx
 import Image from "next/image";
 import Link from "next/link";
-import { Linkedin, Twitter, Github, Mail, Download } from "lucide-react";
+import { Linkedin, Twitter, Github, Mail, Download, Eye } from "lucide-react";
 
 export default function ProfileComponent() {
   return (
@@ -68,7 +68,7 @@ export default function ProfileComponent() {
           <Github className="w-5 h-5" />
         </Link>
         <Link
-          href="mailto:divyanshu9304628@gmail.com"
+          href="https://mail.google.com/mail/?view=cm&fs=1&to=divyanshu.work.930@gmail.com"
           target="_blank"
           rel="noopener noreferrer"
           className="p-3 rounded-full bg-orange-100 text-orange-600 hover:bg-orange-500 hover:text-white transition transform hover:scale-110"
@@ -77,8 +77,17 @@ export default function ProfileComponent() {
         </Link>
       </div>
 
-      {/* Resume Download */}
-      <div className="mt-5">
+      {/* Resume actions */}
+      <div className="mt-5 flex flex-col gap-3">
+        <Link
+          href="https://drive.google.com/file/d/12m4SA-TyIpTIUXSv7jZBLj4qcUPIV52y/view?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2 border border-orange-500 text-orange-500 rounded-md hover:bg-orange-500 hover:text-white transition-colors text-sm"
+        >
+          <Eye className="w-4 h-4" />
+          View Resume
+        </Link>
         <Link
           href="/divyanshu_resume.pdf"
           target="_blank"

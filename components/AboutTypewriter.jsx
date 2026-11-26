@@ -1,16 +1,8 @@
 "use client";
 
 import { useTypewriter, Cursor } from "react-simple-typewriter";
-import { useEffect, useState } from "react";
 
 export default function AboutTypewriter() {
-  const [mounted, setMounted] = useState(false);
-
-  // Ensure this runs ONLY after first paint
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
   const [text] = useTypewriter({
     words: [
       "Web Developer",
@@ -22,9 +14,6 @@ export default function AboutTypewriter() {
     loop: true,
     delaySpeed: 2000,
   });
-
-  // Prevent hydration blocking
-  if (!mounted) return null;
 
   return (
     <>

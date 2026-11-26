@@ -12,11 +12,26 @@ const categories = [
     dot: "bg-orange-400",
     projects: [
       {
-        title: "Amrita Interior Design",
+        title: "Interio97",
         description:
           "A freelance client project — a professional portfolio platform for an interior design studio.",
         image: "/project8.png",
-        link: "https://github.com/divyanshu-Go/amrita_interiordesign",
+        link: "https://interio97.in",
+      },
+    ],
+  },
+  {
+    label: "Gen-AI",
+    tag: "Gen-AI",
+    accent: "text-cyan-400",
+    dot: "bg-cyan-400",
+    projects: [
+      {
+        title: "WarmUp",
+        description:
+          "An AI-powered interview platform that conducts realistic live voice interviews tailored to your resume, skills, projects, and experience, then provides detailed feedback to help you improve.",
+        image: "/warmup.png",
+        link: "https://warmup-ai-ds.vercel.app/",
       },
     ],
   },
@@ -31,14 +46,14 @@ const categories = [
         description:
           "A full-stack eCommerce platform for interior design products with auth and payment integration.",
         image: "/project6.png",
-        link: "https://stole-folio.vercel.app/",
+        link: "https://stole-folio-ds.vercel.app/",
       },
       {
         title: "Stole UI",
         description:
           "An online platform offering free UI components and design inspiration.",
         image: "/project1.png",
-        link: "https://stole-ui.vercel.app/",
+        link: "https://stole-ui-ds.vercel.app/",
       },
       {
         title: "Doc Sansar",
@@ -60,14 +75,14 @@ const categories = [
         description:
           "Decentralized crowdfunding on Ethereum — transparent, trustless, on-chain.",
         image: "/project5.png",
-        link: "https://kickstart-crowdfund.vercel.app/",
+        link: "https://kickstart-ds.vercel.app/",
       },
       {
         title: "Eco-Prime",
         description:
           "A Web3 learning project exploring Solidity, IPFS storage, and blockchain development.",
         image: "/project4.png",
-        link: "https://eco-prime.vercel.app/",
+        link: "https://eco-prime-ds.vercel.app/",
       },
     ],
   },
@@ -119,13 +134,22 @@ function ProjectCard({ project, index }) {
         className="flex-shrink-0 w-44 rounded-lg overflow-hidden bg-neutral-800 shadow-md"
         style={{ aspectRatio: "16/9" }}
       >
-        <Image
-          src={project.image}
-          alt={project.title}
-          width={176}
-          height={99}
-          className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
-        />
+        {project.image ? (
+          <Image
+            src={project.image}
+            alt={project.title}
+            width={176}
+            height={99}
+            className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
+          />
+        ) : (
+          <div className="w-full h-full flex flex-col justify-center px-5 bg-gradient-to-br from-violet-950 via-neutral-900 to-orange-950">
+            <span className="text-xl font-bold text-white">{project.title}</span>
+            <span className="text-[10px] uppercase tracking-[0.2em] text-cyan-300 mt-1">
+              AI Interview Platform
+            </span>
+          </div>
+        )}
       </div>
 
       {/* Info */}

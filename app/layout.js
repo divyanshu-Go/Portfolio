@@ -15,9 +15,9 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={poppins.className}>
       <body
-        className={`font-[Poppins] relative min-h-screen flex flex-col overflow-x-hidden`}
+        className="relative min-h-screen flex flex-col overflow-x-hidden"
       >
         {/* <CustomCursor /> */}
         {children}
